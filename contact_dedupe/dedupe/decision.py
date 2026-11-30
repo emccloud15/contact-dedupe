@@ -129,12 +129,11 @@ class DecisionEngine:
                     )
             group_token = self._rule_name(contact_type)
             if contact_type == "address" and config.combine:
-                registry["address_exact"] = PredicateSpec(
-                    "column", "exact", column="address_combined"
-                )
-                registry["address_high"] = PredicateSpec(
-                    "column", "high", column="address_combined"
-                )
+                for token in ("exact", "high", "low"):
+                    registry[f"address_{token}"] = PredicateSpec(
+                        "column", token, column="address_combined"
+                    )
+
             if contact_type == "phone":
                 group_operators = ("exact", "high")
             elif contact_type == "email":
