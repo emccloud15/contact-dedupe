@@ -164,7 +164,6 @@ class ClientConfig(BaseModel):
     MATCH_FIELD: str
     NICKNAME: Optional[str] = None
     BOUNDS: Bounds
-    ADDRESS: Optional[bool] = False
     STRICT_MATCH: Optional[bool] = False
 
     @field_validator("CLIENT_NAME", "MAIN_MATCH_CRITERIA", "MATCH_FIELD")

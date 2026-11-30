@@ -132,6 +132,9 @@ class DecisionEngine:
                 registry["address_exact"] = PredicateSpec(
                     "column", "exact", column="address_combined"
                 )
+                registry["address_high"] = PredicateSpec(
+                    "column", "high", column="address_combined"
+                )
             if contact_type == "phone":
                 group_operators = ("exact", "high")
             elif contact_type == "email":
