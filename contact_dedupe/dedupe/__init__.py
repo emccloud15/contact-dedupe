@@ -1,4 +1,5 @@
 from .core import Dedupe
+from .normalize import normalize_df
 from .candidate_generator import CandidateGenerator
 from .evidence import EvidenceBuilder, FieldEvidence, MatchEvidence
 from .decision import Decision, DecisionEngine, PairDecision
