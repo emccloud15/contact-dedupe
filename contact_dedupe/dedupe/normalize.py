@@ -180,21 +180,21 @@ def normalize_df(
             name_series = [clean_name_series(df[col]) for col in combine_name_cols]
             name_cache["names"] = [combine_fields(name_series, "names")]
 
-    with click.progressbar(contact_types, label='cleaning data') as bar:
-        # Passing every contact type and their respective yaml column data except name.
-        final_cleaned_dfs: list[pd.DataFrame] = [
-            normalize_contact_method(df=df, data=data, contact_type=ct, name_cache=name_cache)
-            for ct in bar if ct != 'name']
-        if data.name:
-            # Create the combined name column if user chooses
-            if data.name.combine and data.name.columns:
-                name_cache['names'] += ([combine_fields(name_cache['names'],'names')])
 
-            # Rename and add name series into final cleaned output df
-            name_dfs = pd.concat(name_cache['names'], axis=1)
-            name_dfs = name_dfs.rename(columns={col:f"clean_{col}:name" for col in name_dfs.columns})
+    # Passing every contact type and their respective yaml column data except name.
+    final_cleaned_dfs: list[pd.DataFrame] = [
+        normalize_contact_method(df=df, data=data, contact_type=ct, name_cache=name_cache)
+        for ct in contact_types if ct != 'name']
+    if data.name:
+        # Create the combined name column if user chooses
+        if data.name.combine and data.name.columns:
+            name_cache['names'] += ([combine_fields(name_cache['names'],'names')])
 
-            final_cleaned_dfs.append(name_dfs)
+        # Rename and add name series into final cleaned output df
+        name_dfs = pd.concat(name_cache['names'], axis=1)
+        name_dfs = name_dfs.rename(columns={col:f"clean_{col}:name" for col in name_dfs.columns})
+
+        final_cleaned_dfs.append(name_dfs)
     
         
     normalized = cast(pd.DataFrame, df.join(final_cleaned_dfs))
